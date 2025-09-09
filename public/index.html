@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Network Evolution</title>
+    <meta name="description" content="Portfolio organisasi kampus: program, proyek, acara, tim, dan kontak. Desain interaktif dengan tema merah–putih–hitam." />
+    <style>
+      /* === THEME: Merah–Putih–Hitam (dengan gradasi) === */
+      :root {
+        --bg: #0b0b0b; /* Hitam utama */
+        --panel: #0f1115; /* Panel gelap */
+        --line: #1c1f26; /* Garis */
+        --text: #f5f5f7; /* Putih lembut */
+        --muted: #a8b0bd; /* Abu-abu */
+        --brand: #ef4444; /* Merah terang */
+        --brand-2: #991b1b; /* Merah gelap */
+        --brand-3: #ff6262; /* Merah muda untuk aksen */
+        --panel-light: #ffffff; /* Panel putih */
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+      [data-theme='light'] {
+        --bg: #fafafa;
+        --panel: #ffffff;
+        --line: #e8ebf2;
+        --text: #0f172a;
+        --muted: #5b6472;
+        --brand: #dc2626;
+        --brand-2: #b91c1c;
+        --brand-3: #ef4444;
+        --panel-light: #ffffff;
+        --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        color: var(--text);
+        background: var(--bg);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      /* Glow gradient background */
+      .bg-glow {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: radial-gradient(900px 500px at 85% -10%, rgba(239, 68, 68, 0.25), transparent 60%), radial-gradient(800px 400px at -10% 20%, rgba(153, 27, 27, 0.35), transparent 60%), linear-gradient(180deg, #0b0b0b 0%, #0b0b0b 100%);
+        filter: saturate(1.05);
+      }
+
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      .glass {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+        border: 1px solid var(--line);
+        backdrop-filter: blur(8px);
+      }
+
+      /* === NAV === */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        border-bottom: 1px solid var(--line);
+        background: rgba(11, 11, 11, 0.6);
+        backdrop-filter: blur(10px);
+      }
+      [data-theme='light'] header {
+        background: rgba(255, 255, 255, 0.7);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand img {
+        height: 40px;
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+      }
+      .brand strong {
+        letter-spacing: 0.3px;
+      }
+      .menu {
+        display: flex;
+        gap: 18px;
+      }
+      .menu a {
+        color: var(--muted);
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .menu a:hover {
+        color: var(--text);
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+      }
+      .btn {
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .btn.primary {
+        border: none;
+        color: #0b0b0b;
+        background: linear-gradient(135deg, var(--brand), var(--brand-3));
+      }
+      .btn.ghost {
+        background: transparent;
+      }
+
+      /* === HERO === */
+      .hero {
+        padding: 72px 0 42px;
+      }
+      .hero-grid {
+        display: grid;
+        gap: 28px;
+        grid-template-columns: 1.2fr 1fr;
+        align-items: center;
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: 38px;
+        line-height: 1.15;
+      }
+      .accent {
+        background: linear-gradient(90deg, var(--brand), var(--brand-3));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .lead {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+      .kpis {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .kpi {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px;
+        background: var(--panel);
+        box-shadow: var(--shadow);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .kpi .n {
+        font-size: 24px;
+        font-weight: 900;
+        color: var(--brand);
+      }
+
+      /* === SECTIONS === */
+      .section {
+        padding: 48px 0;
+        border-top: 1px solid var(--line);
+      }
+      h2 {
+        margin: 0 0 12px;
+        font-size: 28px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+
+      /* CARDS */
+      .cards {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px;
+        background: var(--panel);
+        box-shadow: var(--shadow);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+        color: var(--muted);
+      }
+
+      /* PROJECTS + FILTER */
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 10px 0 16px;
+      }
+      .filter {
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+        cursor: pointer;
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .filter.active {
+        background: linear-gradient(135deg, var(--brand), var(--brand-3));
+        color: #0b0b0b;
+        border: none;
+      }
+      .projects {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .pbox {
+        border: 1px dashed var(--line);
+        border-radius: 12px;
+        padding: 16px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+        transition: transform 0.2s;
+      }
+      .pbox:hover {
+        transform: translateY(-2px);
+      }
+
+      /* TIMELINE */
+      .timeline {
+        position: relative;
+        padding-left: 20px;
+      }
+      .timeline::before {
+        content: '';
+        position: absolute;
+        left: 8px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(180deg, var(--brand), transparent);
+      }
+      .titem {
+        position: relative;
+        margin: 14px 0;
+        padding-left: 16px;
+      }
+      .titem::before {
+        content: '';
+        position: absolute;
+        left: 2px;
+        top: 6px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--brand), var(--brand-3));
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+      }
+
+      /* CAROUSEL ANGGOTA */
+      .carousel {
+        display: flex;
+        gap: 14px;
+        overflow: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 6px;
+      }
+      .member {
+        scroll-snap-align: center;
+        min-width: 240px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px;
+        background: var(--panel);
+      }
+      .member img {
+        width: 96px;
+        height: 96px;
+        object-fit: cover;
+        border-radius: 50%;
+        margin-bottom: 8px;
+        border: 3px solid var(--brand-2);
+      }
+
+      /* FAQ */
+      .faq details {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+        background: var(--panel);
+      }
+      .faq details + details {
+        margin-top: 10px;
+      }
+
+      /* CONTACT */
+      .contact {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: 1fr 1fr;
+      }
+      .contact input,
+      .contact textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+        color: var(--text);
+      }
+      .contact textarea {
+        min-height: 120px;
+        grid-column: 1/-1;
+      }
+
+      /* FOOTER */
+      footer {
+        padding: 28px 0;
+        color: var(--muted);
+        text-align: center;
+        border-top: 1px solid var(--line);
+      }
+
+      /* MISC */
+      .top {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        border-radius: 999px;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 980px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .cards,
+        .projects {
+          grid-template-columns: 1fr;
+        }
+        .contact {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-glow" aria-hidden="true"></div>
+    <header>
+      <div class="wrap nav">
+        <div class="brand">
+          <img src="images/logo.png" alt="Logo Organisasi" />
+          <strong>Research Group Network Evolution</strong>
+        </div>
+        <nav class="menu">
+          <a href="#tentang">Tentang</a>
+          <a href="#program">Peminatan</a>
+          <a href="#projek">Projek</a>
+          <a href="#acara">Acara</a>
+          <a href="#anggota">Anggota</a>
+          <a href="#faq">FAQ</a>
+          <a href="#kontak">Kontak</a>
+        </nav>
+        <div class="actions">
+          <button id="themeBtn" class="btn ghost" title="Toggle tema">☀️</button>
+          <a class="btn primary" href="#kontak">Gabung</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1><span class="accent">Maju Bersama</span> melalui Kolaborasi & Inovasi.</h1>
+          <p class="lead">Komunitas teknologi kampus yang fokus pada <b>Cyber Security</b>, <b>Cloud Computing</b>, dan <b>Networking</b>. Belajar bareng, kontribusi proyek, dan raih prestasi.</p>
+          <div class="actions" style="margin-top: 14px">
+            <a class="btn primary" href="#projek">Lihat Projek</a>
+            <a class="btn" href="#program">Program</a>
+          </div>
+        </div>
+        <div class="kpis">
+          <div class="kpi reveal">
+            <div class="n" data-count="160">24</div>
+            <div>Anggota aktif</div>
+          </div>
+          <div class="kpi reveal">
+            <div class="n" data-count="48">12</div>
+            <div>Projek selesai</div>
+          </div>
+          <div class="kpi reveal">
+            <div class="n" data-count="20">3</div>
+            <div>Kegiatan Rutin</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section id="tentang" class="section">
+      <div class="wrap">
+        <h2>Tentang Kami</h2>
+        <p class="muted">Visi: ekosistem pembelajaran kolaboratif & beretika dengan karya bermanfaat bagi kampus dan masyarakat.</p>
+        <div class="cards" style="margin-top: 14px">
+          <div class="card reveal">
+            <span class="pill">🎯 Visi</span>
+            <p>Mencetak talenta digital adaptif & berintegritas.</p>
+          </div>
+          <div class="card reveal">
+            <span class="pill">🧭 Misi</span>
+            <p>Pelatihan rutin, riset terapan, pendampingan lomba, pengabdian.</p>
+          </div>
+          <div class="card reveal">
+            <span class="pill">💚 Nilai</span>
+            <p>Integritas, kolaborasi, curiosity, dan dampak nyata.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAM -->
+    <section id="program" class="section">
+      <div class="wrap">
+        <h2>Kelompok Peminatan</h2>
+        <div class="cards" style="margin-top: 14px">
+          <div class="card reveal">
+            <h3>Cyber Security</h3>
+            <p class="muted">
+              Fokus pada keamanan sistem informasi, mulai dari <b>offensive security</b> (CTF, penetration testing) hingga <b>defensive security</b> (hardening, incident response, monitoring). Peminatan ini membekali anggota dengan
+              keterampilan praktis untuk menghadapi ancaman siber nyata di dunia industri.
+            </p>
+          </div>
+          <div class="card reveal">
+            <h3>Cloud Computing</h3>
+            <p class="muted">
+              Memperdalam pemahaman tentang <b>infrastruktur berbasis cloud</b> seperti AWS, GCP, dan Azure. Materi meliputi deployment aplikasi, manajemen layanan cloud, automasi, hingga konsep DevOps. Peminatan ini mempersiapkan mahasiswa
+              agar siap bersaing di era digital berbasis cloud.
+            </p>
+          </div>
+          <div class="card reveal">
+            <h3>Networking</h3>
+            <p class="muted">
+              Mengupas tuntas <b>arsitektur jaringan komputer</b>, mulai dari dasar routing & switching hingga implementasi <b>Software Defined Network (SDN)</b>. Peminatan ini menekankan pada praktik konfigurasi, simulasi jaringan, serta
+              troubleshooting untuk mendukung infrastruktur komunikasi modern.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJEK -->
+    <section id="projek" class="section">
+      <div class="wrap">
+        <h2>Projek</h2>
+        <div class="toolbar">
+          <button class="filter active" data-tag="all">Semua</button>
+          <button class="filter" data-tag="security">Security</button>
+          <button class="filter" data-tag="web">Web</button>
+          <button class="filter" data-tag="data">Data</button>
+        </div>
+        <div id="projectGrid" class="projects">
+          <div class="pbox reveal" data-tags="security web">
+            <strong>BlueTeam Monitor</strong>
+            <p class="muted">Mini-SIEM untuk latihan investigasi log.</p>
+            <span class="pill">Security</span>
+          </div>
+          <div class="pbox reveal" data-tags="web">
+            <strong>JobShine Local</strong>
+            <p class="muted">Portal lowongan lokal, UI ringan & aksesibel.</p>
+            <span class="pill">Web</span>
+          </div>
+          <div class="pbox reveal" data-tags="data">
+            <strong>InsightBoard</strong>
+            <p class="muted">Dashboard data kampus & riset.</p>
+            <span class="pill">Data</span>
+          </div>
+          <div class="pbox reveal" data-tags="security">
+            <strong>RedLab</strong>
+            <p class="muted">Lab ofensif tertutup untuk edukasi.</p>
+            <span class="pill">Security</span>
+          </div>
+          <div class="pbox reveal" data-tags="web data">
+            <strong>VillaBook</strong>
+            <p class="muted">Situs booking villa (calendar, maps, pricing).</p>
+            <span class="pill">Web</span>
+          </div>
+          <div class="pbox reveal" data-tags="data security">
+            <strong>ThreatViz</strong>
+            <p class="muted">Visualisasi IOC & anomali jaringan.</p>
+            <span class="pill">Data</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACARA -->
+    <section id="acara" class="section">
+      <div class="wrap">
+        <h2>Acara & Kegiatan</h2>
+        <div class="timeline">
+          <div class="titem reveal"><b>O </b></div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
